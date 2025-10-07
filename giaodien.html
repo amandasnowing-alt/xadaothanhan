@@ -1,0 +1,251 @@
+<<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xã đảo Thạnh An - Du lịch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body,html{font-family:"Segoe UI",sans-serif;scroll-behavior:smooth;background:#f0f8ff;}
+header{height:100vh;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover fixed;position:relative;text-align:center;color:#fff;overflow:hidden;}
+header::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);}
+header h1,header p,header .credits{position:relative;opacity:0;animation:fadeInUp 2s forwards;}
+header h1{top:35%;font-size:3em;color:#FFD700;text-shadow:2px 2px 5px black;}
+header p{top:42%;font-size:1.5em;color:#FF69B4;text-shadow:2px 2px 4px black;font-style:italic;animation-delay:1.5s;}
+header .credits{top:48%;font-size:1em;color:#FFD700;font-style:italic;text-shadow:1px 1px 2px black;animation-delay:2s;}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;background:linear-gradient(45deg,#ffcc70,#ff9671,#ffc75f,#f9f871);position:sticky;top:0;z-index:1000;}
+nav a{color:#222;text-decoration:none;font-weight:bold;transition:.3s;}
+nav a:hover{color:#ff4500;}
+section{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:60px 10%;gap:40px;opacity:0;transform:translateY(20px);transition:all .8s ease;border-radius:10px;margin:20px auto;width:90%;}
+section.visible{opacity:1;transform:translateY(0);}
+section img{width:45%;border-radius:10px;transition:transform .4s;}
+section img:hover{transform:scale(1.05);}
+section .text{flex:1;}
+section .text h2{font-size:2em;margin-bottom:15px;color:#ff6600;}
+section .text p{font-size:1.1em;line-height:1.6;}
+.tour-gallery{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;}
+.tour-item{flex:1 1 45%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.tour-item img{width:100%;border-bottom:1px solid #ccc;transition:transform 0.3s;}
+.tour-item:hover img{transform:scale(1.05);}
+.tour-item .caption{padding:10px;font-size:1em;line-height:1.4em;color:#333;}
+.wizard{padding:20px;background:white;border-radius:10px;width:100%;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+.wizard h3{color:#0066cc;font-size:2em;margin-bottom:20px;transition:all 0.5s ease;}
+.options{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0;}
+.options button{padding:15px 20px;font-size:1.2em;border:none;border-radius:5px;cursor:pointer;background:#ffb347;color:white;font-weight:bold;transition:.3s;opacity:0;transform:translateX(50px);}
+.options button:hover{background:#ff6600;}
+.options button.show{opacity:1;transform:translateX(0);transition:all 0.5s ease;}.progress{background:#eee;border-radius:15px;height:30px;margin-bottom:15px;width:100%;}
+.progress-bar{background:#ff6600;height:100%;width:0%;border-radius:15px;text-align:center;color:white;font-weight:bold;line-height:30px;font-size:1.2em;transition:width 0.4s;}
+.rating-block{margin:20px 0;}
+.rating-result{margin-top:10px;font-size:1.1em;}
+.emoji{font-size:2em;}
+.modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.5);}
+.modal-content{background:#fff;margin:10% auto;padding:20px;border-radius:10px;width:80%;max-width:500px;position:relative;opacity:0;transform:scale(0.8);transition:all 0.4s ease;}
+.modal.show .modal-content{opacity:1;transform:scale(1);}
+.close{position:absolute;top:10px;right:20px;font-size:24px;cursor:pointer;}
+textarea{width:100%;height:100px;padding:10px;border-radius:5px;border:1px solid #ccc;}
+button.submit{margin-top:10px;padding:10px 20px;background:#ff6600;color:#fff;border:none;border-radius:5px;cursor:pointer;transition:.3s;}
+button.submit:hover{background:#ff4500;}
+#musicToggle{position:fixed;bottom:20px;right:20px;background:#ff7f50;color:white;border:none;border-radius:50%;width:50px;height:50px;font-size:24px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,0.3);transition:background .3s;z-index:2000;}
+#musicToggle:hover{background:#ff6600;}
+.footprint{position:absolute;width:30px;height:30px;background:url('https://cdn-icons-png.flaticon.com/512/25/25694.png') no-repeat center/contain;pointer-events:none;opacity:0.7;z-index:1500;animation:fadeMove 1s ease-out forwards;}
+@keyframes fadeMove{0%{opacity:1;transform:translate(0,0) scale(1);}100%{opacity:0;transform:translate(10px,-30px) scale(0.5);}}
+footer{background:#222;color:#fff;text-align:center;padding:20px 10px;font-size:0.9em;}
+footer p.credits{color:#FFD700;font-style:italic;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_643b77c03c.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle" title="Bật/Tắt nhạc">🔊</button>
+
+<header>
+<h1>Thạnh An sóng vỗ hiền hòa</h1>
+<p>Người dân chân chất mặn mà tình quê</p>
+<p class="credits">Một sản phẩm giới thiệu du lịch Thạnh An do học sinh thực hiện</p>
+</header>
+
+<nav>
+<a href="#gioithieu">Giới thiệu</a>
+<a href="#diadiem">Địa điểm</a>
+<a href="#amthuc">Ẩm thực</a>
+<a href="#lichtrinh">Gợi ý lịch trình</a>
+<a href="#kinhnghiem-danhgia">Kinh nghiệm & Đánh giá</a>
+<a href="#lienhe">Liên hệ</a>
+</nav>
+
+<section id="gioithieu" class="fade-section">
+<div class="text">
+<h2>Giới thiệu</h2>
+<p>Xã đảo Thạnh An yên bình giữa biển khơi. Nổi bật với làng chài mộc mạc, cảnh quan trong lành và con người thân thiện.</p>
+</div>
+<img src="https://picsum.photos/seed/thanh-an1/600/400" alt="Thạnh An">
+</section>
+
+<section id="diadiem" class="fade-section"><div class="text"><h2>Địa điểm tham quan</h2><p>Khám phá những địa điểm nổi bật tại Thạnh An:</p></div>
+<div class="tour-gallery">
+<div class="tour-item"><img src="https://picsum.photos/seed/boke/400/300" alt="Bờ kè đá"><p class="caption"><b>Bờ kè đá:</b> Đi dạo buổi sáng, ngắm bình minh tuyệt đẹp.</p></div>
+<div class="tour-item"><img src="https://picsum.photos/seed/chohaisan/400/300" alt="Chợ hải sản"><p class="caption"><b>Chợ hải sản:</b> Mua hải sản tươi và thưởng thức ngay tại chỗ.</p></div>
+<div class="tour-item"><img src="https://picsum.photos/seed/rung/400/300" alt="Rừng ngập mặn"><p class="caption"><b>Rừng ngập mặn:</b> Tham quan, chụp ảnh và trải nghiệm sinh thái.</p></div>
+<div class="tour-item"><img src="https://picsum.photos/seed/duongbien/400/300" alt="Con đường ven biển"><p class="caption"><b>Con đường ven biển:</b> Đi bộ, đạp xe và tận hưởng không khí trong lành.</p></div>
+</div>
+</section>
+
+<section id="amthuc" class="fade-section">
+<div class="text">
+<h2>Ẩm thực & đặc sản</h2>
+<p>Hàu nướng, cua hấp bia, cá kho tộ, cơm hải sản do ngư dân chế biến.</p>
+</div>
+<img src="https://picsum.photos/seed/amthuc/600/400" alt="Ẩm thực">
+</section>
+
+<section id="lichtrinh" class="fade-section">
+<div class="wizard">
+<h3>🗺️ Gợi ý lịch trình</h3>
+<div class="progress"><div class="progress-bar" id="progressBar">0%</div></div>
+<div id="wizard"></div>
+<div id="itineraryOutput"></div>
+</div>
+</section>
+
+<section id="kinhnghiem-danhgia" class="fade-section">
+<div class="text">
+<h2>Kinh nghiệm & Đánh giá</h2>
+<div class="rating-block">
+<p><b>Đánh giá Website:</b></p>
+<input type="range" id="rateWeb" min="1" max="5" value="3">
+<div class="rating-result" id="webResult">😐 3/5 - Bình thường</div>
+</div>
+<div class="rating-block">
+<p><b>Đánh giá Xã đảo Thạnh An:</b></p>
+<input type="range" id="rateIsland" min="1" max="5" value="4">
+<div class="rating-result" id="islandResult">😊 4/5 - Thú vị</div>
+</div>
+<p id="thanksMsg" style="color:#ff6600; margin-top:10px;"></p>
+</div>
+</section>
+
+<section id="lienhe" class="fade-section">
+<div class="text">
+<h2>Liên hệ</h2>
+<textarea id="feedbackTextPopup" placeholder="Viết góp ý tại đây..."></textarea>
+<button class="submit" id="sendFeedbackPopup">Gửi góp ý</button>
+<p id="feedbackThanks" style="color:#ff6600;margin-top:10px;"></p>
+<h3>Bản đồ</h3>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.6207!2d106.698!3d10.689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f1b6b3eac9f%3A0x123456789!2zVOG7qyBUaMOgbmggVGjDtG4gQuG6rXkgVGjhu6c!5e0!3m2!1svi!2s!4v1600000000000!5m2!1svi!2s" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+<input type="text" value="https://vanh.github.io/thanh-an" id="shareLink" readonly style="margin-top:10px;"><button class="submit" id="copyLink">Copy link trang web</button>
+</div>
+</section>
+
+<footer>
+<p>© 2025 Xã đảo Thạnh An. All rights reserved.</p>
+<p class="credits">Một sản phẩm giới thiệu du lịch Thạnh An do học sinh thực hiện</p>
+</footer>
+
+<script>
+// Section fade-in
+const sections=document.querySelectorAll('.fade-section');
+window.addEventListener('scroll',()=>{sections.forEach(s=>{const rect=s.getBoundingClientRect();if(rect.top<window.innerHeight-100){s.classList.add('visible');}});});
+
+// Footprint
+document.addEventListener('click',e=>{if(!e.target.closest(".wizard")){const fp=document.createElement('div');fp.className='footprint';fp.style.left=(e.pageX-15)+'px';fp.style.top=(e.pageY-15)+'px';document.body.appendChild(fp);setTimeout(()=>fp.remove(),1000);}});
+
+// Music
+const bgMusic=document.getElementById("bgMusic");
+const toggleBtn=document.getElementById("musicToggle");
+window.addEventListener('load',()=>{bgMusic.play().catch(()=>{});});
+toggleBtn.addEventListener("click",()=>{if(bgMusic.paused){bgMusic.play();toggleBtn.textContent="🔊";}else{bgMusic.pause();toggleBtn.textContent="🔇";}});
+
+// Rating
+function bindRating(id,out){
+  const slider=document.getElementById(id);
+  const result=document.getElementById(out);
+  slider.addEventListener("input",()=>{
+    let val=+slider.value,emo="",msg="";if(val===5){emo="😍";msg="Tuyệt vời";}
+    else if(val===4){emo="😊";msg="Thú vị";}
+    else if(val===3){emo="😐";msg="Bình thường";}
+    else if(val===2){emo="😢";msg="Chưa hài lòng";}
+    else{emo="😭";msg="Rất không hài lòng";}
+    let color=val>=4?"green":val===3?"orange":"red";
+    result.innerHTML=`<span class='emoji' style='color:${color}'>${emo}</span> ${val}/5 - ${msg}`;
+    document.getElementById("thanksMsg").textContent="Cảm ơn bạn đã đánh giá!";
+  });
+}
+bindRating("rateWeb","webResult");
+bindRating("rateIsland","islandResult");
+
+// Feedback popup
+const sendFeedbackPopup=document.getElementById("sendFeedbackPopup");
+const feedbackThanks=document.getElementById("feedbackThanks");
+sendFeedbackPopup.addEventListener("click",()=>{
+  const text=document.getElementById("feedbackTextPopup").value;
+  if(text.trim()!==""){feedbackThanks.textContent="Cảm ơn bạn đã gửi góp ý!";setTimeout(()=>feedbackThanks.textContent="",3000);}
+});
+
+// Copy link
+document.getElementById("copyLink").addEventListener("click",()=>{
+  const copyText=document.getElementById("shareLink");
+  copyText.select();copyText.setSelectionRange(0,99999);
+  document.execCommand("copy");
+  alert("Đã copy link trang web!");
+});
+
+// Wizard
+const wizardEl=document.getElementById("wizard");
+const itineraryOutput=document.getElementById("itineraryOutput");
+const progressBar=document.getElementById("progressBar");
+const questions=[
+{q:"Bạn muốn ưu tiên điều gì?",opts:["Cộng đồng dân cư","Sản phẩm du lịch","Cơ sở hạ tầng","Giá cả dịch vụ","An ninh trật tự"]},
+{q:"Bạn dự kiến đi bao lâu?",opts:["1 ngày","2 ngày 1 đêm"]},
+{q:"Đi bao nhiêu người?",opts:["1 người","2-3 người","3-4 người"]},
+{q:"Mục đích chuyến đi?",opts:["Nghỉ dưỡng","Khám phá","Nghiên cứu"]},
+{q:"Chi phí dự kiến?",opts:["5 triệu","6 triệu","7 triệu"]},
+{q:"Đến bằng phương tiện gì?",opts:["Xe nhà","Xe bus"]}
+];
+let answers=[];let step=0;
+function updateProgress(){let percent=Math.round((step/questions.length)*100);progressBar.style.width=percent+"%";progressBar.textContent=percent+"%";}
+function renderQ(){
+  updateProgress();
+  if(step<questions.length){
+    wizardEl.innerHTML="<h3>"+questions[step].q+"</h3>";
+    let div=document.createElement("div");div.className="options";
+    questions[step].opts.forEach((opt,i)=>{
+      let b=document.createElement("button");b.textContent=opt;
+      setTimeout(()=>{b.classList.add("show");},i*100);
+      b.onclick=()=>{answers.push(opt);step++;renderQ();};
+      div.appendChild(b);
+    });
+    wizardEl.appendChild(div);
+  }else{showItinerary();}
+}
+function showItinerary(){
+  updateProgress();
+  wizardEl.innerHTML="<h3>Kết quả lịch trình</h3>";
+  let days=answers[1]==="1 ngày"?1:2;
+  let cost=answers[4];
+  let html="<p><b>Thời gian:</b> "+answers[1]+" | <b>Chi phí:</b> "+cost+"</p>";html+="<table><tr><th>Thời gian</th><th>Hoạt động</th></tr>";
+  if(days===1){
+    html+="<tr><td>Sáng</td><td>Xuất phát, ăn sáng.</td></tr>";
+    html+="<tr><td>Trưa</td><td>Đến đảo, ăn hải sản, tham quan làng chài.</td></tr>";
+    html+="<tr><td>Chiều</td><td>Dạo bờ kè, rừng ngập mặn.</td></tr>";
+    html+="<tr><td>Tối</td><td>Trở về TP.HCM.</td></tr>";
+  }else{
+    html+="<tr><td>Ngày 1 sáng</td><td>Khởi hành, đến đảo.</td></tr>";
+    html+="<tr><td>Ngày 1 trưa</td><td>Ăn hải sản, khám phá chợ.</td></tr>";
+    html+="<tr><td>Ngày 1 chiều</td><td>Check-in homestay, chụp ảnh hoàng hôn.</td></tr>";
+    html+="<tr><td>Ngày 1 tối</td><td>Ăn tối, giao lưu văn hóa.</td></tr>";
+    html+="<tr><td>Ngày 2 sáng</td><td>Tham quan rừng ngập mặn, trải nghiệm đánh bắt cá.</td></tr>";
+    html+="<tr><td>Ngày 2 trưa</td><td>Ăn trưa, chuẩn bị về lại TP.HCM.</td></tr>";
+  }
+  html+="</table>";
+  itineraryOutput.innerHTML=html;
+
+}
+renderQ();
+</script>
+
+</body>
+</html>
+    
